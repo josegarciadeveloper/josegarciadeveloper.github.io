@@ -98,8 +98,7 @@
   <div class="field"><label for="company" data-es="Empresa">Company</label><input id="company" name="company" autocomplete="organization" maxlength="120"></div>
   <div class="field"><label for="message" data-es="¿Qué tenés en mente? *">What do you have in mind? *</label><textarea style="resize:none" id="message" name="message" required maxlength="2200"></textarea></div>
   <button class="btn main" type="submit" data-es="Preparar correo ↗">Prepare email ↗</button>
-  <p class="formstatus" id="formStatus" aria-live="polite" data-es="Si no se abre tu aplicación de correo, usá el enlace a Outlook en la web. No se envía automáticamente.">If your email app does not open, use the Outlook on the web link below. Nothing is sent automatically.</p>
-  <a class="textlink" id="webmailFallback" href="#" target="_blank" rel="noopener noreferrer" hidden data-es="Abrir borrador en Outlook Web ↗">Open draft in Outlook Web ↗</a>
+  <p class="formstatus" id="formStatus" aria-live="polite" data-es="Se abrirá tu aplicación de correo con el borrador. No se envía automáticamente.">Your email app will open with a draft. Nothing is sent automatically.</p>
 </form>
 </div></section></main>
 <footer class="footer"><div class="wrap"><div class="brand"><span class="mark">JG<b>.</b></span><div><span class="brandname">José García</span><span class="brandsub">Full Stack PHP Developer</span></div></div><small>© <span id="year">2026</span> José García</small><a href="#home" data-es="Volver arriba ↑">Back to top ↑</a></div></footer>
@@ -123,10 +122,9 @@ $('contactForm').addEventListener('submit',e=>{
   const recipient='joseg-dev@outlook.com';
   const subject=t('Project enquiry from ','Consulta de proyecto de ')+name;
   const body=t('Hello José,\n\n','Hola José,\n\n')+message+'\n\n'+name+'\n'+email+(company?'\n'+company:'');
-  $('webmailFallback').href='https://outlook.live.com/mail/0/deeplink/compose?to='+encodeURIComponent(recipient)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  $('webmailFallback').hidden=false;
-  $('formStatus').textContent=t('If your email app does not open, use the Outlook on the web link below. Nothing is sent automatically.','Si no se abre tu aplicación de correo, usá el enlace a Outlook en la web. No se envía automáticamente.');
-  window.location.href='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  const mailtoUrl='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  $('formStatus').textContent=t('Your email app will open with a draft. Nothing is sent automatically.','Se abrirá tu aplicación de correo con el borrador. No se envía automáticamente.');
+  window.location.href=mailtoUrl;
 });
 $('year').textContent=new Date().getFullYear();
 </script>
